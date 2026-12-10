@@ -24,6 +24,30 @@
           "value": "对任意双三能级密度矩阵，若 $\\lVert\\beta(\\rho)\\rVert_1>25$，便可判定其纠缠。可分态能达到这一阈值，且确有纯态严格超过它。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity term is included and equals one on trace-one states. Zero weights are permitted, while normalization excludes an empty mixture and an unnormalized pure-state witness. Equality at the threshold is distinct from strict violation.",
+        "correspondence": {
+          "conclusion": "The target requires a universal non-strict upper bound of 25 on separable states, existential equality at 25 on a separable state, and an existential strict violation for a unit pure-state projector.",
+          "correspondence": "The two separability clauses use the same Lean predicate. The product basis, positive Weyl phase, tensor adjoint trace and sum over all 81 moduli match the frozen formulas and the source definitions.",
+          "definitions": "Section II, page 2 supplies density and separability. Equation (7), page 3 supplies the phase and shift convention. Equation (16) and its coefficient formula on page 5 supply the full Bloch tensor.",
+          "hypotheses": "Both local spaces are complex three-dimensional. The first two obligations use arbitrary finite convex mixtures of local trace-one positive semidefinite matrices. The final witness is a unit vector in the product space.",
+          "reviewer": "site-review-8rGi01h-HZocLhUNlp6cMRAMGp5gUTyA03AvY1wZgUU",
+          "scope": "The target is restricted to local dimensions three and three. The general-dimension criterion, the exact pure-state maximum and the extensions of the Bell-diagonal framework are separate questions.",
+          "source_statement": "Section VI, page 10 of arXiv:2508.18393v2 asks about the full entrywise one-norm in general and reports numerical bounds for pure states at dimension three. The frozen manuscript states the three obligations of the TrureTuring two-qutrit formalization."
+        },
+        "dependencies": "The frozen target imports Mathlib alone and defines its phase, Weyl matrices, coefficients, norm and separability. The proof candidate imports the registered TrureTuring result at the pinned revision.",
+        "domains": "Global matrices are complex on Fin 3 × Fin 3 and local matrices on Fin 3. Weights are real. Vectors are complex on the same product basis as the global matrices.",
+        "evidence": {
+          "audit_sha256": "ece1d5d19533705541c6804bc782569be2bef73720c875c04f3db797044e206b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b4bd60ae6efb85b7170449468c00b4cde82a8cd9be4fc45cfdbb4bd54d9e8b3"
+        },
+        "nonvacuity": "The fixed theorem records a separable product state at twenty-five and a normalized pure-state projector with an exact norm strictly above twenty-five.",
+        "preparer": "site-publication-fc0922406a9122225fbf3916992c6c0851d05638",
+        "reviewer": "site-review-8rGi01h-HZocLhUNlp6cMRAMGp5gUTyA03AvY1wZgUU",
+        "source_sha256": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14",
+        "target_digest": "d9f45756db0047afc565948da64d35ecb7f8384c9196272306d783c02d51743f"
+      },
       "source": {
         "authors": [
           "Tobias C. Sutter",
@@ -36,7 +60,7 @@
         "revision": "fc0922406a9122225fbf3916992c6c0851d05638",
         "sha256": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9f45756db0047afc565948da64d35ecb7f8384c9196272306d783c02d51743f"
     }
   }
