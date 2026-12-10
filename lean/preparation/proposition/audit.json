@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero weights are allowed. An empty mixture has weight sum zero and a one-term mixture with unit weight is allowed.",
+      "clause": "separability",
+      "conclusion": "Separability is exactly the existence of the stated finite convex decomposition. The decomposition also gives positivity and trace one of the global matrix.",
+      "definitions": "Local density means positive semidefinite and trace one. The tensor product is the Kronecker product on the product basis.",
+      "dependencies": "Mathlib matrices, Kronecker product and finite sums encode the source definition. The global density hypothesis follows from the decomposition.",
+      "hypotheses": "The weights are nonnegative and sum to one. Each factor in every summand must be a local density matrix on Fin 3.",
+      "nonvacuity": "A product of two computational-basis projectors gives a separable state via a one-term mixture of weight one.",
+      "quantifiers": "The length of the mixture, its real weights and its two local matrix families are existential. Weight and density conditions apply at every index of the same Fin n.",
+      "scope_and_credit": "Section II, page 2 defines separability for bipartite density matrices. The registered target specializes its two local spaces to dimension three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero shift uses diagonal entries, row 2 plus shift 1 wraps to column 0, and W with both indices zero is the identity.",
+      "clause": "weyl-operators",
+      "conclusion": "The matrix entry definition implements the ket at row r and the bra at column r plus l, with the positive phase exponent in Equation (7).",
+      "definitions": "The Weyl matrix has entry omega to the power row times k in column row plus l and zero in every other column. Omega is the stated complex exponential.",
+      "dependencies": "The phase uses Mathlib complex exponential and the integer representatives of Fin 3. The column condition uses Fin 3 addition.",
+      "hypotheses": "The computational basis fixes the representative for each residue class. Equation (7) uses addition modulo the local dimension.",
+      "nonvacuity": "Every row has a selected column and a nonzero unit phase. The indexing gives nine local operators, including the identity.",
+      "quantifiers": "The operator indices k and l and its row and column indices all range over the three residue classes represented by Fin 3.",
+      "scope_and_credit": "The convention comes from Section III, Equation (7), page 3 with d fixed to three on both local factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero index gives the trace of rho, since W with both indices zero is the identity. The index is included in the sum.",
+      "clause": "full-bloch-norm",
+      "conclusion": "The adjoint is on the tensor of the two Weyl matrices. The coefficient uses the unscaled trace and the norm uses each of its resulting entries.",
+      "definitions": "The coefficient is the trace of rho times the adjoint of the tensor of Weyl operators. The norm is the sum of the moduli of those coefficients.",
+      "dependencies": "The trace, Kronecker product, conjugate transpose and complex norm in Mathlib implement the displayed coefficient and norm.",
+      "hypotheses": "The trace formula extends to every complex matrix on the product basis. Its identity coefficient equals one for trace-one inputs.",
+      "nonvacuity": "A trace-one state contributes one from the all-zero index. This also holds for the normalized pure state in the target.",
+      "quantifiers": "The four indices independently range over Fin 3, so the norm sums 81 complex moduli for every input matrix.",
+      "scope_and_credit": "Section III.B, Equation (16) and the coefficient formula on page 5 give the full tensor. Section VI on page 10 applies its entrywise one-norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with twenty-five satisfies the upper bound. Only values strictly exceeding twenty-five trigger the stated entanglement test.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The implication concludes a non-strict upper bound of twenty-five. Its contrapositive supplies the sufficient entanglement test on density matrices.",
+      "definitions": "The norm is the full entrywise sum, and separability is the finite convex mixture predicate from the frozen target.",
+      "dependencies": "The first conjunct uses the frozen norm and separability definitions. The fixed Lean result includes the same universal implication.",
+      "hypotheses": "Both local dimensions are three. The separability hypothesis allows mixed states and already entails the global density conditions.",
+      "nonvacuity": "Separable states exist by taking products of local pure states. The second conjunct explicitly requires a separable state at the bound.",
+      "quantifiers": "The first conjunct quantifies over every matrix of the two-qutrit type and conditions the inequality on separability.",
+      "scope_and_credit": "Page 10 reports numerical evidence for separable pure states in dimension three. The registered all-separable bound is the TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-term product decomposition is allowed. A sequence approaching twenty-five would leave the requested equality unfulfilled.",
+      "clause": "separable-attainment",
+      "conclusion": "The existential equality, together with the first conjunct, makes twenty-five the maximum over separable two-qutrit states.",
+      "definitions": "Attainment means equality to twenty-five for the full entrywise one-norm of the same separable state.",
+      "dependencies": "The second conjunct uses the same norm and separability predicate. The upstream sharpness lemma supplies both witness properties.",
+      "hypotheses": "The witness must admit the same finite convex decomposition into products of local density matrices used by the upper bound.",
+      "nonvacuity": "The fixed result records a product state as a separable witness and proves that its full norm is exactly twenty-five.",
+      "quantifiers": "The second conjunct uses a single existentially quantified two-qutrit matrix for both separability and equality.",
+      "scope_and_credit": "Attainment is part of TrureTuring's sharp two-qutrit formulation. Section VI on page 10 gives the numerical separable bound motivating it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vector of norm zero fails normalization and a state at twenty-five fails the strict inequality.",
+      "clause": "pure-state-violation",
+      "conclusion": "The projector of that vector has full entrywise Weyl–Bloch norm strictly greater than twenty-five.",
+      "definitions": "The complex dot product of the conjugate vector with the vector is its squared norm. The vector outer product forms its rank-one state.",
+      "dependencies": "The target uses Mathlib star, dot product and vecMulVec. The last conjunct of the fixed claim uses the same projector and normalization.",
+      "hypotheses": "The witness is a vector on the tensor of two complex three-dimensional spaces and must have squared norm one.",
+      "nonvacuity": "The fixed declaration contains a normalized vector and an exact value for its norm above twenty-five, independent of the reported optimization.",
+      "quantifiers": "The third conjunct requires one vector on the product basis, with normalization and strict violation imposed on that same vector.",
+      "scope_and_credit": "Page 10 motivates the witness with numerical optimization over pure two-qutrit states. The exact witness obligation and proof belong to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b4bd60ae6efb85b7170449468c00b4cde82a8cd9be4fc45cfdbb4bd54d9e8b3",
+  "repository": "lean4human/L4H-20261210-033731-19ED-SutterPoppHiesmayrQutritWeylBlochNormBound",
+  "reviewer_operation": "site-review-8rGi01h-HZocLhUNlp6cMRAMGp5gUTyA03AvY1wZgUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses of the frozen original statement are covered individually by universal-upper-bound, separable-attainment and pure-state-violation. The separability, Weyl and full Bloch norm clauses cover the assumptions and the trace-one identity term. The paper supplies the definitions and the numerical motivation. The qutrit sharpness and existence claims come from the pinned TrureTuring formulation. The independent higher-dimension and pure-state optimization questions lie outside this registered target.",
+  "source_digest": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14",
+  "target_id": "proposition"
+}
