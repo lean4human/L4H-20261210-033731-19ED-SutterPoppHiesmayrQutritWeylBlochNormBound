@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033731-19ED-SutterPoppHiesmayrQutritWeylBlochNormBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the entrywise Weyl–Bloch $\\ell^1$-norm satisfies $\\lVert\\beta(\\rho)\\rVert_1\\le 25$ for every separable two-qutrit state $\\rho$, and that some separable two-qutrit state attains $25$. Also show that there exists a unit vector $\\psi\\in\\mathbb{C}^3\\otimes\\mathbb{C}^3$ with $\\lVert\\beta(\\lvert\\psi\\rangle\\langle\\psi\\rvert)\\rVert_1>25$.",
+          "title": "A sharp Weyl–Bloch one-norm entanglement criterion for two qutrits",
+          "value": "A strict violation of the sharp separable threshold $\\lVert\\beta(\\rho)\\rVert_1\\le 25$ certifies entanglement for arbitrary two-qutrit density matrices. The pure-state witness makes the criterion nonvacuous."
+        },
+        "zh": {
+          "statement": "证明每个双三能级量子态（two-qutrit state）$\\rho$ 若可分，则其 Weyl–Bloch 向量的逐项 $\\ell^1$ 范数满足 $\\lVert\\beta(\\rho)\\rVert_1\\le 25$，并且某个双三能级可分态达到 $25$。再证明存在单位向量 $\\psi\\in\\mathbb{C}^3\\otimes\\mathbb{C}^3$，使得 $\\lVert\\beta(\\lvert\\psi\\rangle\\langle\\psi\\rvert)\\rVert_1>25$。",
+          "title": "双三能级量子态的 Weyl–Bloch 一范数纠缠判据与最优阈值",
+          "value": "对任意双三能级密度矩阵，若 $\\lVert\\beta(\\rho)\\rVert_1>25$，便可判定其纠缠。可分态能达到这一阈值，且确有纯态严格超过它。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tobias C. Sutter",
+          "Christopher Popp",
+          "Beatrix C. Hiesmayr"
+        ],
+        "locator": "arXiv:2508.18393v2, §VI, printed and PDF p. 10, paragraph beginning “Going forward, it is furthermore an open problem”. The sentence beginning “A quick numerical optimization for d = 3” reports the numerical observation about the separable bound.",
+        "path": "README.md",
+        "prior_credit": "Sutter, Popp and Hiesmayr ask about general bipartite qudit states and give numerical evidence in the two-qutrit case. TrureTuring's fixed declaration D5.S3.Quantum.Entanglement.QutritWeylBlochNormSeparableBound.result proves the bound for all separable two-qutrit states, its attainment, and the existence of a normalized pure state with norm above 25.",
+        "revision": "fc0922406a9122225fbf3916992c6c0851d05638",
+        "sha256": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14"
+      },
+      "state": "preparing",
+      "target_digest": "d9f45756db0047afc565948da64d35ecb7f8384c9196272306d783c02d51743f"
+    }
+  }
 }
