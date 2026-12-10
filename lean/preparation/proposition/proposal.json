@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one. The local Hilbert spaces are both $\\mathbb{C}^3$. A two-qutrit state $\\rho$ is separable if and only if it is a finite convex combination $\\rho=\\sum_t p_t\\,\\sigma_t\\otimes\\tau_t$ of products of local density matrices, with $p_t\\ge 0$ and $\\sum_t p_t=1$.",
+      "id": "separability",
+      "lean_fragment": "def TwoQutritWeylBloch.IsSeparable\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ)\n    (σ τ : Fin n → Matrix (Fin 3) (Fin 3) ℂ),\n    (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, ((σ t).PosSemidef ∧ (σ t).trace = 1) ∧\n        ((τ t).PosSemidef ∧ (τ t).trace = 1)) ∧\n      ρ = ∑ t, (p t : ℂ) • (σ t ⊗ₖ τ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the computational basis indexed by $\\mathbb{Z}/3\\mathbb{Z}$, so $r+l$ is taken modulo $3$. The Weyl operators and the full Bloch coefficients are given by the following formulas.\n\n$$\nW_{k,l}=\\sum_{r=0}^{2}\\omega^{rk}\\lvert r\\rangle\\langle r+l\\rvert,\\qquad\n\\omega=\\exp(2\\pi\\mathrm{i}/3).\n$$",
+      "id": "weyl-operators",
+      "lean_fragment": "noncomputable def TwoQutritWeylBloch.omega : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / 3)\n\nnoncomputable def TwoQutritWeylBloch.W (k l : Fin 3) : Matrix (Fin 3) (Fin 3) ℂ :=\n  fun j c => if c = j + l then TwoQutritWeylBloch.omega ^ (j.val * k.val) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\beta_{ij,kl}(\\rho)=\\operatorname{Tr}\\!\\left[\\rho\\,(W_{i,j}\\otimes W_{k,l})^\\dagger\\right],\n\\qquad\n\\lVert\\beta(\\rho)\\rVert_1=\\sum_{i,j,k,l=0}^{2}|\\beta_{ij,kl}(\\rho)|.\n$$\n\nThe sum includes the identity coefficient $\\beta_{00,00}(\\rho)=1$.",
+      "id": "full-bloch-norm",
+      "lean_fragment": "noncomputable def TwoQutritWeylBloch.bloch\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) (i j k l : Fin 3) : ℂ :=\n  (ρ * (TwoQutritWeylBloch.W i j ⊗ₖ TwoQutritWeylBloch.W k l)ᴴ).trace\n\nnoncomputable def TwoQutritWeylBloch.l1\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) : ℝ :=\n  ∑ i, ∑ j, ∑ k, ∑ l, ‖TwoQutritWeylBloch.bloch ρ i j k l‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the entrywise Weyl–Bloch $\\ell^1$-norm satisfies $\\lVert\\beta(\\rho)\\rVert_1\\le 25$ for every separable two-qutrit state $\\rho$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∀ ρ, TwoQutritWeylBloch.IsSeparable ρ → TwoQutritWeylBloch.l1 ρ ≤ 25",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some separable two-qutrit state attains $25$.",
+      "id": "separable-attainment",
+      "lean_fragment": "∃ ρ, TwoQutritWeylBloch.IsSeparable ρ ∧ TwoQutritWeylBloch.l1 ρ = 25",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a unit vector $\\psi\\in\\mathbb{C}^3\\otimes\\mathbb{C}^3$ with $\\lVert\\beta(\\lvert\\psi\\rangle\\langle\\psi\\rvert)\\rVert_1>25$.",
+      "id": "pure-state-violation",
+      "lean_fragment": "∃ ψ : Fin 3 × Fin 3 → ℂ,\n      star ψ ⬝ᵥ ψ = 1 ∧ 25 < TwoQutritWeylBloch.l1 (vecMulVec ψ (star ψ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc0922406a9122225fbf3916992c6c0851d05638",
+  "reading": {
+    "en": {
+      "contribution": "The two-qutrit target formalizes a uniform separable bound of 25, exact separable attainment, and a unit pure-state projector with norm strictly above 25. Together these give a sharp and nonvacuous sufficient entanglement criterion.",
+      "credit": "Tobias C. Sutter, Christopher Popp and Beatrix C. Hiesmayr pose the general question and report the numerical comparison in arXiv:2508.18393v2. TrureTuring proves the three-part two-qutrit claim at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Section VI asks for a sufficient entanglement criterion for general bipartite qudit states based on the full entrywise Weyl–Bloch one-norm. Its numerical comparison motivates a sharp threshold for two qutrits.",
+      "statement": "Prove that the entrywise Weyl–Bloch $\\ell^1$-norm satisfies $\\lVert\\beta(\\rho)\\rVert_1\\le 25$ for every separable two-qutrit state $\\rho$, and that some separable two-qutrit state attains $25$. Also show that there exists a unit vector $\\psi\\in\\mathbb{C}^3\\otimes\\mathbb{C}^3$ with $\\lVert\\beta(\\lvert\\psi\\rangle\\langle\\psi\\rvert)\\rVert_1>25$.",
+      "title": "A sharp Weyl–Bloch one-norm entanglement criterion for two qutrits"
+    },
+    "zh": {
+      "contribution": "双三能级目标要求证明所有可分态的一范数至多为 25、某个可分态达到 25，以及某个归一化纯态的一范数严格超过 25。三项合起来给出最优且确能触发的充分纠缠判据。",
+      "credit": "Tobias C. Sutter、Christopher Popp 与 Beatrix C. Hiesmayr 在 arXiv:2508.18393v2 提出一般问题并报告数值比较。双三能级三项命题的形式化证明归于 TrureTuring，固定提交为 60e05b8f00446405fcf3d4251896a4c004852ef7。",
+      "motivation": "论文第 VI 节询问，能否用完整 Weyl–Bloch 向量的逐项一范数为一般双体量子态建立充分的纠缠判据。作者对双三能级纯态的数值比较给出了检验阈值的依据。",
+      "statement": "证明每个双三能级量子态（two-qutrit state）$\\rho$ 若可分，则其 Weyl–Bloch 向量的逐项 $\\ell^1$ 范数满足 $\\lVert\\beta(\\rho)\\rVert_1\\le 25$，并且某个双三能级可分态达到 $25$。再证明存在单位向量 $\\psi\\in\\mathbb{C}^3\\otimes\\mathbb{C}^3$，使得 $\\lVert\\beta(\\lvert\\psi\\rangle\\langle\\psi\\rvert)\\rVert_1>25$。",
+      "title": "双三能级量子态的 Weyl–Bloch 一范数纠缠判据与最优阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033731-19ED-SutterPoppHiesmayrQutritWeylBlochNormBound",
+  "review_scope": {
+    "boundary_cases": "The identity term is included and equals one on trace-one states. Zero weights are permitted, while normalization excludes an empty mixture and an unnormalized pure-state witness. Equality at the threshold is distinct from strict violation.",
+    "correspondence": {
+      "conclusion": "The target requires a universal non-strict upper bound of 25 on separable states, existential equality at 25 on a separable state, and an existential strict violation for a unit pure-state projector.",
+      "correspondence": "The two separability clauses use the same Lean predicate. The product basis, positive Weyl phase, tensor adjoint trace and sum over all 81 moduli match the frozen formulas and the source definitions.",
+      "definitions": "Section II, page 2 supplies density and separability. Equation (7), page 3 supplies the phase and shift convention. Equation (16) and its coefficient formula on page 5 supply the full Bloch tensor.",
+      "hypotheses": "Both local spaces are complex three-dimensional. The first two obligations use arbitrary finite convex mixtures of local trace-one positive semidefinite matrices. The final witness is a unit vector in the product space.",
+      "reviewer": "site-review-8rGi01h-HZocLhUNlp6cMRAMGp5gUTyA03AvY1wZgUU",
+      "scope": "The target is restricted to local dimensions three and three. The general-dimension criterion, the exact pure-state maximum and the extensions of the Bell-diagonal framework are separate questions.",
+      "source_statement": "Section VI, page 10 of arXiv:2508.18393v2 asks about the full entrywise one-norm in general and reports numerical bounds for pure states at dimension three. The frozen manuscript states the three obligations of the TrureTuring two-qutrit formalization."
+    },
+    "dependencies": "The frozen target imports Mathlib alone and defines its phase, Weyl matrices, coefficients, norm and separability. The proof candidate imports the registered TrureTuring result at the pinned revision.",
+    "domains": "Global matrices are complex on Fin 3 × Fin 3 and local matrices on Fin 3. Weights are real. Vectors are complex on the same product basis as the global matrices.",
+    "nonvacuity": "The fixed theorem records a separable product state at twenty-five and a normalized pure-state projector with an exact norm strictly above twenty-five.",
+    "preparer": "site-publication-fc0922406a9122225fbf3916992c6c0851d05638",
+    "reviewer": "site-review-8rGi01h-HZocLhUNlp6cMRAMGp5gUTyA03AvY1wZgUU",
+    "source_sha256": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14",
+    "target_digest": "d9f45756db0047afc565948da64d35ecb7f8384c9196272306d783c02d51743f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tobias C. Sutter",
+      "Christopher Popp",
+      "Beatrix C. Hiesmayr"
+    ],
+    "locator": "arXiv:2508.18393v2, §VI, printed and PDF p. 10, paragraph beginning “Going forward, it is furthermore an open problem”. The sentence beginning “A quick numerical optimization for d = 3” reports the numerical observation about the separable bound.",
+    "path": "README.md",
+    "prior_credit": "Sutter, Popp and Hiesmayr ask about general bipartite qudit states and give numerical evidence in the two-qutrit case. TrureTuring's fixed declaration D5.S3.Quantum.Entanglement.QutritWeylBlochNormSeparableBound.result proves the bound for all separable two-qutrit states, its attainment, and the existence of a normalized pure state with norm above 25.",
+    "revision": "fc0922406a9122225fbf3916992c6c0851d05638",
+    "sha256": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14"
+  },
+  "source_digest": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14",
+  "sources": {
+    "README.md": {
+      "sha256": "1b23948f62ef867a87e9218cc439ed108a65abd744558e6a9e4883973bf0ad14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder Kronecker\n\nnoncomputable def TwoQutritWeylBloch.omega : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / 3)\n\nnoncomputable def TwoQutritWeylBloch.W (k l : Fin 3) : Matrix (Fin 3) (Fin 3) ℂ :=\n  fun j c => if c = j + l then TwoQutritWeylBloch.omega ^ (j.val * k.val) else 0\n\nnoncomputable def TwoQutritWeylBloch.bloch\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) (i j k l : Fin 3) : ℂ :=\n  (ρ * (TwoQutritWeylBloch.W i j ⊗ₖ TwoQutritWeylBloch.W k l)ᴴ).trace\n\nnoncomputable def TwoQutritWeylBloch.l1\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) : ℝ :=\n  ∑ i, ∑ j, ∑ k, ∑ l, ‖TwoQutritWeylBloch.bloch ρ i j k l‖\n\ndef TwoQutritWeylBloch.IsSeparable\n    (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ) : Prop :=\n  ∃ (n : ℕ) (p : Fin n → ℝ)\n    (σ τ : Fin n → Matrix (Fin 3) (Fin 3) ℂ),\n    (∀ t, 0 ≤ p t) ∧\n      (∑ t, p t = 1) ∧\n      (∀ t, ((σ t).PosSemidef ∧ (σ t).trace = 1) ∧\n        ((τ t).PosSemidef ∧ (τ t).trace = 1)) ∧\n      ρ = ∑ t, (p t : ℂ) • (σ t ⊗ₖ τ t)\n\ndef wishpool_target_prop : Prop :=\n  (∀ ρ, TwoQutritWeylBloch.IsSeparable ρ → TwoQutritWeylBloch.l1 ρ ≤ 25) ∧\n    (∃ ρ, TwoQutritWeylBloch.IsSeparable ρ ∧ TwoQutritWeylBloch.l1 ρ = 25) ∧\n    (∃ ψ : Fin 3 × Fin 3 → ℂ,\n      star ψ ⬝ᵥ ψ = 1 ∧ 25 < TwoQutritWeylBloch.l1 (vecMulVec ψ (star ψ)))\n",
+    "state": "preparing",
+    "target_digest": "d9f45756db0047afc565948da64d35ecb7f8384c9196272306d783c02d51743f"
+  },
+  "target_id": "proposition"
+}
